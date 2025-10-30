@@ -1,0 +1,11 @@
+* text=auto
+
+*.h text diff=objc
+*.m text diff=objc
+*.lua text diff=lua
+*.md text
+*.txt text
+
+*.so binary
+*.dylib binary
+*.zip binary

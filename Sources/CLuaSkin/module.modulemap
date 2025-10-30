@@ -1,0 +1,5 @@
+module CLuaSkin [system] {
+    header "shim.h"
+    link "LuaSkin"
+    export *
+}

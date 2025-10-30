@@ -1,0 +1,44 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+Package.resolved
+
+# Build artifacts
+build/
+dist/
+*.so
+*.dylib
+*.a
+*.o
+
+# Distribution
+*.zip
+
+# macOS
+.DS_Store
+*.dSYM
+.AppleDouble
+.LSOverride
+
+# Xcode
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Hammerspoon test files
+test_*.lua
+debug_*.lua
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak

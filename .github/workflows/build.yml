@@ -1,0 +1,83 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version Number (e.g., 1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Install Hammerspoon
+      run: |
+        brew install --cask hammerspoon
+
+    - name: Install just
+      run: |
+        brew install just
+    
+    - name: Create distribution package
+      run: |
+        just package
+    
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: audiomonitor-${{ github.event.inputs.version || github.sha }}
+        path: build/audiomonitor.zip
+        retention-days: 30
+
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Download build artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: audiomonitor-${{ github.event.inputs.version }}
+        path: ./release
+    
+    - name: Create Release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v${{ github.event.inputs.version }}
+        name: v${{ github.event.inputs.version }}
+        files: release/audiomonitor.zip
+        body: |
+          ## audiomonitor v${{ github.event.inputs.version }}
+          
+          ### Installation
+          
+          1. Download `audiomonitor.zip`
+          2. Extract and move the `audiomonitor` folder to `~/.hammerspoon/`
+          3. Add `local audiomonitor = require("audiomonitor")` to your `init.lua`
+          
+          ### System Requirements
+          
+          - macOS 13.0 or later
+          - Hammerspoon 0.9.97 or later
+
+          ### What's New
+        generate_release_notes: true
